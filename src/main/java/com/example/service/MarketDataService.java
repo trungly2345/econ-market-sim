@@ -80,25 +80,30 @@ public class MarketDataService {
 
 
   @Transactional
-  public List<MarketPriceObservationEntity> savePriceObservations(YearMonth period) throws IOException, InterruptedException {
+  public List<MarketPriceObservationEntity> savePriceObservations(
+          YearMonth period
+  ) throws IOException, InterruptedException {
+
     var observations = getNaturalGasPrices();
 
+    for (var observation : observations) {
 
+      var existing = priceRepository.findByPeriod(
+              observation.getPeriod()
+      );
 
-    for(var observation: observations) {
-      var existing = priceRepository.findByPeriod(period);
       if (existing.isPresent()) {
         var entity = existing.get();
         entity.setObservedPrice(observation.getObservedPrice());
-        priceRepository.save(observation);
+        priceRepository.save(entity);
       } else {
-        priceRepository.saveAll(observations);
+        priceRepository.save(observation);
       }
     }
 
     return observations;
-
   }
+
 
   @Transactional
   public List<MarketQuantityObservationEntity> saveQuantityObservations() throws IOException, InterruptedException {
@@ -107,11 +112,13 @@ public class MarketDataService {
     // if the record is a duplicate, delete them
 
     for (var observation : observations) {
+
       var existing = quantityRepository.findByPeriod(observation.getPeriod());
+
       if (existing.isPresent()) {
-       var entity = existing.get();
-       entity.setObservedQuantity(observation.getObservedQuantity());
-       quantityRepository.save(entity);
+        var entity = existing.get();
+        entity.setObservedQuantity(observation.getObservedQuantity());
+        quantityRepository.save(entity);
       } else {
         quantityRepository.save(observation);
       }

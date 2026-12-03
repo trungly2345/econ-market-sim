@@ -1,6 +1,8 @@
 
 
-szhrc
+
+
+source ~/.zshrc
 
 set -o allexport
 source .env
