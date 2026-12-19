@@ -1,7 +1,3 @@
-
-
-
-
 source ~/.zshrc
 
 set -o allexport

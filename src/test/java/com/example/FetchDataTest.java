@@ -7,6 +7,7 @@ package com.example;
  */
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.time.YearMonth;
@@ -79,6 +80,25 @@ class FetchDataTest {
     void saveQuantityObservations() throws Exception {
        var observations = service.saveQuantityObservations();
        assertFalse(observations.isEmpty());
+    }
+
+    @Test
+    void shouldNotDuplicatePriceObservations() throws Exception{
+       savePriceObservations();
+       long countBefore = priceRepository.count();
+       savePriceObservations();
+       long countAfter = priceRepository.count();
+       assertEquals(countBefore,countAfter);
+    }
+
+
+    @Test
+    void shouldNotDuplicateQuantityObservations() throws Exception{
+        savePriceObservations();
+        long countBefore = quantityRepository.count();
+        savePriceObservations();
+        long countAfter = quantityRepository.count();
+        assertEquals(countBefore,countAfter);
     }
 
 }

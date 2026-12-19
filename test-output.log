@@ -1,0 +1,488 @@
+   December 2026      
+Su Mo Tu We Th Fr Sa  
+       1  2  3  4  5  
+ 6  7  8  9 10 11 12  
+13 14 15 16 17 18 19  
+20 21 22 23 24 25 26  
+27 28 29 30 31        
+                      
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/opt/homebrew/Cellar/maven/3.9.9/libexec/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/opt/homebrew/Cellar/maven/3.9.9/libexec/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.trungly:econ-market-sim >---------------------
+[INFO] Building econ-market-sim 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ econ-market-sim ---
+[INFO] Deleting /Users/trungquocly/MarketSim-WebApp/target
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.213 s
+[INFO] Finished at: 2026-12-03T18:46:01-06:00
+[INFO] ------------------------------------------------------------------------
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/opt/homebrew/Cellar/maven/3.9.9/libexec/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/opt/homebrew/Cellar/maven/3.9.9/libexec/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.trungly:econ-market-sim >---------------------
+[INFO] Building econ-market-sim 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ econ-market-sim ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ econ-market-sim ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 35 source files with javac [debug parameters release 25] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ econ-market-sim ---
+[INFO] skip non existing resourceDirectory /Users/trungquocly/MarketSim-WebApp/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ econ-market-sim ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug parameters release 25] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ econ-market-sim ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.FetchDataTest
+18:46:04.214 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.FetchDataTest]: FetchDataTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:46:04.272 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.EconSimulatorApp for test class com.example.FetchDataTest
+18:46:04.316 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.FetchDataTest]: FetchDataTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:46:04.317 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.EconSimulatorApp for test class com.example.FetchDataTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-12-03T18:46:04.476-06:00  INFO 12222 --- [           main] com.example.FetchDataTest                : Starting FetchDataTest using Java 25.0.4.1 with PID 12222 (started by trungquocly in /Users/trungquocly/MarketSim-WebApp)
+2026-12-03T18:46:04.477-06:00  INFO 12222 --- [           main] com.example.FetchDataTest                : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T18:46:04.817-06:00  INFO 12222 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T18:46:04.846-06:00  INFO 12222 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 23 ms. Found 2 JPA repository interfaces.
+2026-12-03T18:46:05.080-06:00  INFO 12222 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-03T18:46:05.121-06:00  INFO 12222 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-03T18:46:05.341-06:00  INFO 12222 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T18:46:05.359-06:00  INFO 12222 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T18:46:05.419-06:00  INFO 12222 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1e3566e
+2026-12-03T18:46:05.419-06:00  INFO 12222 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T18:46:05.463-06:00  INFO 12222 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/econmarketsimDB]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.6
+	Default catalog/schema: econmarketsimDB/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-03T18:46:05.985-06:00  INFO 12222 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T18:46:06.033-06:00  INFO 12222 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T18:46:06.137-06:00  INFO 12222 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-03T18:46:06.280-06:00  WARN 12222 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-03T18:46:06.484-06:00  INFO 12222 --- [           main] com.example.FetchDataTest                : Started FetchDataTest in 2.134 seconds (process running for 2.696)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/trungquocly/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.11/byte-buddy-agent-1.18.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Status Code 200
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+API key length: 40
+Status Code 200
+===========Market Price=============
+2026-09 26.05
+MarketPriceObservation [period=2026-09, observedPrice=26.05, priceUnit=USD_PER_MCF, source=EIA]
+2026-08 27.05
+MarketPriceObservation [period=2026-08, observedPrice=27.05, priceUnit=USD_PER_MCF, source=EIA]
+2026-07 26.45
+MarketPriceObservation [period=2026-07, observedPrice=26.45, priceUnit=USD_PER_MCF, source=EIA]
+2026-06 24.09
+MarketPriceObservation [period=2026-06, observedPrice=24.09, priceUnit=USD_PER_MCF, source=EIA]
+2026-05 19.73
+MarketPriceObservation [period=2026-05, observedPrice=19.73, priceUnit=USD_PER_MCF, source=EIA]
+2026-04 18.04
+MarketPriceObservation [period=2026-04, observedPrice=18.04, priceUnit=USD_PER_MCF, source=EIA]
+2026-03 16.16
+MarketPriceObservation [period=2026-03, observedPrice=16.16, priceUnit=USD_PER_MCF, source=EIA]
+2026-02 14.95
+MarketPriceObservation [period=2026-02, observedPrice=14.95, priceUnit=USD_PER_MCF, source=EIA]
+2026-01 13.96
+MarketPriceObservation [period=2026-01, observedPrice=13.96, priceUnit=USD_PER_MCF, source=EIA]
+Status Code 200
+===========Market Quantity=============
+2026-09 110073
+MarketQuantityObservation [period=2026-09, observedQuantity=110073, source=EIA]
+2026-08 103242
+MarketQuantityObservation [period=2026-08, observedQuantity=103242, source=EIA]
+2026-07 110798
+MarketQuantityObservation [period=2026-07, observedQuantity=110798, source=EIA]
+2026-06 126292
+MarketQuantityObservation [period=2026-06, observedQuantity=126292, source=EIA]
+2026-05 188328
+MarketQuantityObservation [period=2026-05, observedQuantity=188328, source=EIA]
+2026-04 283292
+MarketQuantityObservation [period=2026-04, observedQuantity=283292, source=EIA]
+2026-03 481026
+MarketQuantityObservation [period=2026-03, observedQuantity=481026, source=EIA]
+2026-02 723153
+MarketQuantityObservation [period=2026-02, observedQuantity=723153, source=EIA]
+2026-01 974032
+MarketQuantityObservation [period=2026-01, observedQuantity=974032, source=EIA]
+Status Code 200
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Hibernate: select mqoe1_0.id,mqoe1_0.observed_quantity,mqoe1_0.period,mqoe1_0.source from market_quantity_observations mqoe1_0 where mqoe1_0.period=?
+Status Code 200
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select count(*) from market_price_observations mpoe1_0
+Status Code 200
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select count(*) from market_price_observations mpoe1_0
+Status Code 200
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select count(*) from market_quantity_observations mqoe1_0
+Status Code 200
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select mpoe1_0.id,mpoe1_0.observed_price,mpoe1_0.period,mpoe1_0.price_unit,mpoe1_0.source from market_price_observations mpoe1_0 where mpoe1_0.period=?
+Hibernate: select count(*) from market_quantity_observations mqoe1_0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.926 s -- in com.example.FetchDataTest
+[INFO] Running com.example.SupplyTest
+Law of Supply Test 2 (Quadratic)
+QtySupplied at price: 25.0 is: 625260.0
+QtySupplied at price: 10.0 is: 100110.0
+
+Law of Supply Test 1
+QtySupplied at price: 5.0 is: 1050.0
+QtySupplied at price: 10.0 is: 1100.0
+
+Test Quantity Supplied Below Choke Price
+Quantity supplied at price: 0.2 is: Qs=0.0 Expected: 0.0
+
+Law of Supply Test 1 (Quadratic)
+QtySupplied at price: 5.0 is: 25060.0
+QtySupplied at price: 10.0 is: 100110.0
+
+Test Quantity Supplied At Choke Price (Quadratic)
+Quantity supplied at price: 0.358 is: Qs=0.0 Expected: 0.0
+
+Test Quantity Supplied Should Be Non-Negative (Quadratic)
+Quantity supplied at price: 0.5 is: 0.0 Expected: 0
+
+Test Quantity Supplied Above Choke Price (Quadratic)
+Quantity supplied at price: 0.5 is: Qs=150.0 Expected: 150.0
+
+Test Quantity Supplied Should Be Non-Negative
+Quantity supplied at price: 0.5 is: 0.0 Expected: 0
+
+Law of Supply Test 2
+QtySupplied at price: 25.0 is: 1250.0
+QtySupplied at price: 10.0 is: 1100.0
+
+Calculate Quantity Supplied Test
+Quantity Supplied 7.625 Expected: 7.625
+
+Test Quantity Supplied Below Choke Price (Quadratic)
+Quantity supplied at price: 0.2 is: Qs=0.0 Expected: 0.0
+
+Test Quantity Supplied At Choke Price
+Quantity supplied at price: 1.0 is: Qs=0.0 Expected: 0.0
+
+Calculate Quantity Supplied Test
+Quantity Supplied 1100.0 Expected: 1100.0
+
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.example.SupplyTest
+[INFO] Running com.example.DemandTest
+Law of Demand Test 1 using Linear Demand
+Qty Demand at price using Linear Demand: 1.35 is: 986.5
+Qty Demand at price using Linear Demand: 3.2 is: 968.0
+
+Law of Demand Test 1 using Exponential Demand
+Qty Demand at price using Exponential Demand: 1.35 is: 1136.918527802158
+Qty Demand at price using Exponential Demand: 3.2 is: 1055.8240549735726
+
+Law of Demand Test 1 using Quadratic Demand
+Qty Demand at price using Quadratic Demand: 1.35 is: 10.649999999999991
+Qty Demand at price using Quadratic Demand: 3.2 is: 0.0
+
+Calculate Quantity Demanded Test using Exponential Demand
+Quantity Demanded using Exponential Demand 804.3840552427672 Expected: 804.4
+
+Test Quantity Demanded At Choke Price Exponential
+Quantity Demanded at choke price: 21.978766666481015 Expected: 21.98
+
+Calculate Quantity Demanded Test using Linear Demand
+Quantity Demanded using Linear Demand: 900.0 Expected: 900.0
+
+Test Quantity Demanded At Choke Price
+Quantity Demanded at choke price: 0.0 Expected: 0.0
+
+Calculate Quantity Demanded Test using Quadratic Demand
+Quantity Demanded using Quadratic Demand 785.0 Expected: 785.0
+
+Law of Demand Test 2
+Qty Demand at price: 1.0 is: 990.0
+Qty Demand at price: 0.5 is: 995.0
+
+Law of Demand Test 2 using Exponential Demand
+Qty Demand at price using Exponential Demand: 1.0 is: 1152.947326982788
+Qty Demand at price using Exponential Demand: 0.5 is: 1176.2384079681062
+
+Law of Demand Test 2 using Quadratic Demand
+Qty Demand at price using Quadratic Demand: 1.0 is: 340.0
+Qty Demand at price using Quadratic Demand: 0.5 is: 785.0
+
+Test Quantity Demanded Above Choke Price
+Quantity Demanded at choke price: 0.0 Expected: 0.0
+
+Test Quantity Demanded Above Choke Price
+Quantity Demand At Price: 150.0 is: 0.0 Expected: 0.0
+
+Test Quantity Demanded At Choke Price Quadratic
+Quantity Demanded at choke price: 0.0 Expected: 0.0
+
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.example.DemandTest
+[INFO] Running com.example.MarketTest
+Testing Market Price Immutaiblity Expected Market Price: 10.5
+
+Testing Market Price Immutaiblity Actual Market Price: 10.5
+
+
+Finding Market Equilibirum by Bisection Test using Linear Model
+Equilibrium Price: 25452.631617736813
+Equilibrium Quantity: 16171.933781510987
+Equilibrium Quantity: 16171.835475489472
+Time elapsed: 234833 ns
+Finding Market Equilibirum by Brute Force Test using Non-Linear Model (Quadratic)
+Equilibrium Price: 10.000084717869758
+Equilibrium Quantity: 599.9932225560651
+Equilibrium Quantity: 600.0067774511119
+Time elapsed: 9708 ns
+No equilibrium found test
+
+Equilibrium not found at price 10.0
+
+Test Market Status 
+Quantity Demanded 11.52
+Quantity Supplied 6.199999999999999
+Market Status should be in Shortage and the actual status is Shortage
+
+Quantity Demanded 8.0
+Quantity Supplied 11.0
+Market Status should be in Surplus and the actual status is Surplus
+
+Quantity Demanded 9.284352
+Quantity Supplied 9.27856
+Market Status should be in Equilibrium and the actual status is Equilibrium
+
+Test Market Status 
+Quantity Demanded 900.0
+Quantity Supplied 250.0
+Market Status should be in Shortage and the actual status is Shortage
+
+Quantity Demanded 100.0
+Quantity Supplied 1050.0
+Market Status should be in Surplus and the actual status is Surplus
+
+Quantity Demanded 466.70000000000005
+Quantity Supplied 466.65
+Market Status should be in Equilibrium and the actual status is Equilibrium
+
+Testing Market Price Immutaiblity Expected Market Price: 10.5
+
+Testing Market Price Immutaiblity Actual Market Price: 10.5
+
+Test Market Status 
+Quantity Demanded 5488.116360940265
+Quantity Supplied 2750.0
+Market Status should be in Shortage and the actual status is Shortage
+
+Quantity Demanded 3011.942119122021
+Quantity Supplied 6500.0
+Market Status should be in Surplus and the actual status is Surplus
+
+Quantity Demanded 4289.740720467675
+Quantity Supplied 4289.7425
+Market Status should be in Equilibrium and the actual status is Equilibrium
+
+No equilibrium found test
+
+Equilibrium not found at price 10.0
+
+No equilibrium found test
+
+Equilibrium not found at price 10.0
+
+Finding Market Equilibirum by Brute Force Test using Linear Model
+Equilibrium Price: 25452.62999885958
+Equilibrium Quantity: 16171.934113834104
+Equilibrium Quantity: 16171.835400146925
+Time elapsed: 5403375 ns
+Finding Market Equilibirum by Brute Force Test using Non-Linear Model (Exponential-Quadratic)
+Equilibrium Price: 9.999999999999831
+Equilibrium Quantity: 600.0001083359839
+Equilibrium Quantity: 599.9999999999865
+Time elapsed: 85458 ns
+Finding Market Equilibirum by Brute Force Test using Non-Linear Model (Quadratic)
+Equilibrium Price: 9.999999999999831
+Equilibrium Quantity: 600.0000000000135
+Equilibrium Quantity: 599.9999999999865
+Time elapsed: 63167 ns
+No equilibrium found test
+
+Equilibrium not found at price 10.0
+
+Test Market Status 
+Quantity Demanded 500.00009027998084
+Quantity Supplied 600.0
+Market Status should be in Surplus and the actual status is Surplus
+
+Quantity Demanded 100.00001805599616
+Quantity Supplied 700.0
+Market Status should be in Surplus and the actual status is Surplus
+
+Quantity Demanded 24.808896730739
+Quantity Supplied 9798.8667
+Market Status should be in Surplus and the actual status is Surplus
+
+
+Test Quanitites within Tolerance 
+Equilibrium Quantity Demanded: 599.9747250670645
+Equilibrium Quantity Supplied: 600.0488292425871
+Difference: 0.07410417552262061 within tolerance 0.1
+
+No equilibrium found test
+
+Equilibrium not found at price 10.0
+
+Testing Market Price Immutaiblity Expected Market Price: 10.5
+
+Testing Market Price Immutaiblity Actual Market Price: 10.5
+
+Testing Market Price Immutaiblity Expected Market Price: 10.5
+
+Testing Market Price Immutaiblity Actual Market Price: 10.5
+
+
+Test Quanitites within Tolerance 
+Equilibrium Quantity Demanded: 599.9747250670645
+Equilibrium Quantity Supplied: 600.030517578125
+Difference: 0.05579251106053107 within tolerance 0.1
+
+
+Test Quanitites within Tolerance 
+Equilibrium Quantity Demanded: 500.8062571287155
+Equilibrium Quantity Supplied: 500.8902236819267
+Difference: 0.08396655321121216 within tolerance 0.1
+
+Finding Market Equilibirum by Brute Force Test using Non-Linear Model (Exponential)
+Equilibrium Price: 10.00084327697754
+Equilibrium Quantity: 599.9650384601688
+Equilibrium Quantity: 600.042163848877
+Time elapsed: 2375 ns
+Testing Market Price Immutaiblity Expected Market Price: 10.5
+
+Testing Market Price Immutaiblity Actual Market Price: 10.5
+
+Finding Market Equilibirum by Brute Force Test using Non-Linear Model (Exponential)
+Equilibrium Price: 9.999999999999831
+Equilibrium Quantity: 600.0001083359839
+Equilibrium Quantity: 599.9999999999916
+Time elapsed: 19833 ns
+Finding Market Equilibirum by Brute Force Test using Non-Linear Model (Exponential-Quadratic)
+Equilibrium Price: 9.999326158761978
+Equilibrium Quantity: 600.02813325747
+Equilibrium Quantity: 599.9460940631443
+Time elapsed: 3000 ns
+
+Test Quanitites within Tolerance 
+Equilibrium Quantity Demanded: 466.6748046875
+Equilibrium Quantity Supplied: 466.66259765625
+Difference: 0.01220703125 within tolerance 0.1
+
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.example.MarketTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.832 s
+[INFO] Finished at: 2026-12-03T18:46:10-06:00
+[INFO] ------------------------------------------------------------------------

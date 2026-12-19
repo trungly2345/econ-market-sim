@@ -5,9 +5,8 @@ import java.time.YearMonth;
 import java.util.List;
 import java.util.Optional;
 
-import com.example.persistence.MarketObservationEntity;
+
 import com.example.repository.MarketQuantityRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.example.Enums.DataSource;
@@ -18,9 +17,6 @@ import com.example.persistence.MarketQuantityObservationEntity;
 import com.example.dto.EiaObservationDTO;
 import com.example.repository.MarketPriceRepository;
 import org.springframework.transaction.annotation.Transactional;
-
-import javax.swing.text.html.Option;
-
 /**
  * <p> 
  * Performs data fetching from an client response 
@@ -32,10 +28,10 @@ import javax.swing.text.html.Option;
 public class MarketDataService {
 
   private final EiaClient eiaClient;
-  @Autowired
+
   private MarketPriceRepository priceRepository;
 
-  @Autowired
+
   private MarketQuantityRepository quantityRepository;
 
   private MarketQuantityObservationEntity marketQuantity;
@@ -125,6 +121,14 @@ public class MarketDataService {
     }
 
     return observations;
+  }
+
+  public List<MarketPriceObservationEntity> getPriceObservations(){
+    return priceRepository.findAll();
+  }
+
+  public List<MarketQuantityObservationEntity> getQuantityObservations(){
+    return quantityRepository.findAll();
   }
 
 }
