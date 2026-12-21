@@ -77,7 +77,7 @@ public class MarketDataService {
 
   @Transactional
   public List<MarketPriceObservationEntity> savePriceObservations(
-          YearMonth period
+
   ) throws IOException, InterruptedException {
 
     var observations = getNaturalGasPrices();

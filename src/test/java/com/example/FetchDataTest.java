@@ -5,15 +5,13 @@ package com.example;
  * @TODO: WILL USE LATER, DON'T NEED FOR NOW
  *  MAKING A REPO FOR MARKET PRICE
  */
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.time.YearMonth;
 
 import com.example.persistence.MarketPriceObservationEntity;
 import com.example.repository.MarketQuantityRepository;
+import tools.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 
 import com.example.client.EiaClient;
@@ -21,7 +19,12 @@ import com.example.persistence.MarketQuantityObservationEntity;
 import com.example.service.MarketDataService;
 import com.example.repository.MarketPriceRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.web.client.RestClient;
+import org.springframework.http.MediaType;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class FetchDataTest {
@@ -36,6 +39,12 @@ class FetchDataTest {
 
     @Autowired
     private EiaClient client;
+
+    @Autowired
+    private RestClient restClient;
+
+    @Value("${eia.api-key}")
+    private String apiKey;
 
 
    @Test
@@ -70,7 +79,7 @@ class FetchDataTest {
 
     @Test
     void savePriceObservations() throws Exception{
-       var observations = service.savePriceObservations(YearMonth.parse("2026-03"));
+       var observations = service.savePriceObservations();
 
        assertFalse(observations.isEmpty());
 
@@ -84,9 +93,9 @@ class FetchDataTest {
 
     @Test
     void shouldNotDuplicatePriceObservations() throws Exception{
-       savePriceObservations();
+       service.savePriceObservations();
        long countBefore = priceRepository.count();
-       savePriceObservations();
+       service.savePriceObservations();
        long countAfter = priceRepository.count();
        assertEquals(countBefore,countAfter);
     }
@@ -94,11 +103,25 @@ class FetchDataTest {
 
     @Test
     void shouldNotDuplicateQuantityObservations() throws Exception{
-        savePriceObservations();
+        service.saveQuantityObservations();
         long countBefore = quantityRepository.count();
-        savePriceObservations();
+        service.saveQuantityObservations();
         long countAfter = quantityRepository.count();
         assertEquals(countBefore,countAfter);
+    }
+
+    @Test
+    void shouldFetchTestDataUsingRestClient(){
+
+        var response = restClient.get().uri(uriBuilder -> uriBuilder.path("/natural-gas/pri/sum/data/").queryParam("length", 1).queryParam("api_key", apiKey).build()).retrieve().toEntity(JsonNode.class);
+        assertEquals(200, response.getStatusCode().value());
+        JsonNode root = response.getBody();
+        assertNotNull(root);
+        JsonNode dataNode = root.path("response").path("data");
+        assertTrue(dataNode.isArray());
+        assertEquals(1,dataNode.size());
+
+
     }
 
 }

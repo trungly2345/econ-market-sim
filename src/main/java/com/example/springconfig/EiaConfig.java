@@ -7,6 +7,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import com.example.client.EiaClient;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.web.client.RestClient;
 
 /**
  * Manages the dependecy of the EIA class
@@ -17,10 +19,18 @@ import com.example.client.EiaClient;
 public class EiaConfig {
 
     @Bean
+    public RestClient restClient(RestClient.Builder builder) {
+        return builder
+                .baseUrl(baseUrl)
+                .defaultHeader("Accept", "application/json")
+                .requestFactory(new SimpleClientHttpRequestFactory())
+                .build();
+    }
+
+    @Bean
     public HttpClient httpClient() {
         return HttpClient.newHttpClient();
-    }   
-
+    }
 
     @Value("${eia.base-url}")
     private String baseUrl;
@@ -30,9 +40,6 @@ public class EiaConfig {
   
 
     @Bean
-    public EiaClient eiaClient(HttpClient httpClient) {
-        return new EiaClient(httpClient, baseUrl, apiKey);
-    }   
-
+    public EiaClient eiaClient(RestClient restClient) { return new EiaClient(restClient, apiKey); }
 
 }
