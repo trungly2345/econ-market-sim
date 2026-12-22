@@ -3,7 +3,7 @@ package com.example.service;
 import java.io.IOException;
 import java.time.YearMonth;
 import java.util.List;
-import java.util.Optional;
+
 
 
 import com.example.repository.MarketQuantityRepository;
@@ -50,7 +50,7 @@ public class MarketDataService {
 
   public List<MarketPriceObservationEntity> getNaturalGasPrices() throws IOException, InterruptedException {
 
-    List<EiaObservationDTO> eiaResponse = eiaClient.fetchPriceData(
+    List<EiaObservationDTO> eiaResponse = eiaClient.fetchObservationData(
         "natural-gas/pri/sum/data/?frequency=monthly&data[0]=value&facets[duoarea][0]=NUS&facets[process][0]=PRS&start=2026-01&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=12");
     return eiaResponse.stream().map(this::toMarketPriceObservation).toList();
 
@@ -63,7 +63,7 @@ public class MarketDataService {
 
   public List<MarketQuantityObservationEntity> getNaturalGasConsumption() throws IOException, InterruptedException {
 
-    List<EiaObservationDTO> eiaResponse = eiaClient.fetchQuantityData(
+    List<EiaObservationDTO> eiaResponse = eiaClient.fetchObservationData(
         "natural-gas/cons/sum/data/?frequency=monthly&data[0]=value&facets[duoarea][0]=NUS&facets[process][0]=VRS&start=2026-01&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=12");
     return eiaResponse.stream().map(this::toMarketQuantityObservation).toList();
 

@@ -3,18 +3,17 @@ package com.example.client;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpResponse;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import com.example.dto.EiaObservationDTO;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestClient;
 
-import java.net.http.HttpRequest;
 
 
 public class EiaClient {
@@ -29,28 +28,23 @@ public class EiaClient {
 
   }
 
-  public List<EiaObservationDTO> fetchPriceData(String route) throws IOException, InterruptedException {
+  public List<EiaObservationDTO> fetchObservationData(String route) throws IOException {
 
-    System.out.println("Status Code " + response.statusCode());
-    System.out.println(response.version());
-    System.out.println(apiKey.equals(System.getenv("EIA_API_KEY")));
+    ResponseEntity<JsonNode> response = client.get().uri("/" +route + "&api_key="+apiKey).retrieve().toEntity(JsonNode.class);
 
     List<EiaObservationDTO> eiaData = new ArrayList<>();
 
-    if (response.statusCode() != 200) { throw new IOException("Status Code " + response.statusCode()); }
-      String contentType = response.headers().firstValue("Content-Type").orElse("");
 
-    String mediaType = contentType.split(";", 2)[0].trim();
+    JsonNode root = response.getBody();
 
-    if (!mediaType.equalsIgnoreCase("application/json")) {
-      throw new IOException(
-              "Expected JSON but received: " +
-                      (mediaType.isEmpty() ? "Missing Content-Type" : mediaType)
-      );
+    if (root == null ){
+      throw new IOException("Empty Response body");
     }
+    JsonNode dataNode = root.path("response").path("data");
 
-      JsonNode dataNode = root.path("response").path("data");
-
+    if(!dataNode.isArray()){
+      throw new IOException("Data node is not an array");
+    }
 
       for (JsonNode observation: dataNode){
       String period = observation.path("period").asText();
@@ -66,66 +60,9 @@ public class EiaClient {
       eiaData.add(dto);
       }
 
-    // System.out.println(response.body());
     return eiaData;
   
   }
-
-  public List<EiaObservationDTO> fetchQuantityData(String route) throws IOException, InterruptedException {
-
-    String uri = baseUrl + "/" + route + "&api_key=" + apiKey;
-
-    HttpRequest request = HttpRequest.newBuilder().header("Accept", "application/json").uri(URI.create(uri)).GET()
-
-        .build();
-
-    ObjectMapper mapper = new ObjectMapper();    
-
-    HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-    System.out.println("Status Code " + response.statusCode());
-    System.out.println(response.version());
-    System.out.println(apiKey.equals(System.getenv("EIA_API_KEY")));
-
-
-    List<EiaObservationDTO> eiaData = new ArrayList<>();
-    if (response.statusCode() != 200) { throw new IOException("Status Code " + response.statusCode()); }
-    String contentType = response.headers().firstValue("Content-Type").orElse("");
-
-    String mediaType = contentType.split(";", 2)[0].trim();
-
-    if (!mediaType.equalsIgnoreCase("application/json")) {
-      throw new IOException(
-              "Expected JSON but received: " +
-                      (mediaType.isEmpty() ? "Missing Content-Type" : mediaType)
-      );
-    }
-      JsonNode root = mapper.readTree(response.body());
-      JsonNode dataNode = root.path("response").path("data");
-
-
-
-      for (JsonNode observation: dataNode){
-      String period = observation.path("period").asText();
-      String duoarea = observation.path("duoarea").asText();
-      String product_name = observation.path("product-name").asText();
-      BigDecimal value = new BigDecimal(observation.path("value").asText());
-
-      EiaObservationDTO dto = new EiaObservationDTO();
-      dto.setPeriod(period);
-      dto.setDuoarea(duoarea);
-      dto.setProductName(product_name);
-      dto.setValue(value);
-      eiaData.add(dto);
-      }
-
-
-
-
-    // System.out.println(response.body());
-    return eiaData;
-  
-  }
-
 
   
 
