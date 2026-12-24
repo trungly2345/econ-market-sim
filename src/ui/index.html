@@ -53,9 +53,23 @@
                     </div><input class="w-full accent-secondary mt-2" id="supplySlider" type="range" min="0" max="40" value="10" step="1">
                 </div>
 
+            <div class="grid grid-cols-2 gap-4 bg-bg border border-border-muted p-4">
+                <div class="flex flex-col gap-2">
+                    <label class="text-text-muted uppercase font-mono text-sm" for="equilibriumPrice">Price</label>
+                    <output class="text-3xl font-normal text-text" id="equilibriumPrice">$30.00</output>
+                </div>
+                <div class="flex flex-col gap-2 ">
+                    <label class="text-text-muted uppercase font-mono text-sm" for="equilibriumQuantity">Quantity</label>
+                    <output class="text-3xl font-normal text-text" id="equilibriumQuantity">200</output>
+                </div>
+            </div>
+
             <button class="w-full bg-bg-light text-primary font-mono uppercase px-2 py-4 hover:bg-primary hover:text-bg-dark transition-colors duration-200 cursor-pointer" type="button" id="resetButton">
                 Reset
             </button>
+
+
+
         </section>
 
 
@@ -70,18 +84,49 @@
             </div>
         </section>
 
-        <div class="grid grid-cols-2 gap-4">
-            <div>
-            </div>
-                <div>
-            </div>
-        </div>
+
 
     </main>
 
 </div>
 
 <script>
+
+    const demandSlider = document.getElementById("demandSlider");
+
+    const demandValue = document.getElementById("demandValue");
+
+    const supplySlider = document.getElementById("supplySlider");
+
+    const supplyValue = document.getElementById("supplyValue");
+
+    demandSlider.addEventListener("input",  () => {
+
+         demandValue.textContent = demandSlider.value;
+         updateEquilibrium()
+    })
+
+    supplySlider.addEventListener("input",() => {
+        supplyValue.textContent = supplySlider.value;
+        updateEquilibrium()
+    } )
+
+    const resetButton = document.getElementById("resetButton");
+    resetButton.addEventListener("click", () => {
+        demandSlider.value =  demandValue.defaultValue;
+        supplySlider.value = supplyValue.defaultValue;
+
+        demandValue.textContent = demandSlider.value;
+        supplyValue.textContent = supplySlider.value;
+        updateEquilibrium()
+
+    })
+
+
+
+
+
+
 const data = {
   labels: [10,20,30,40,50,60,70,80,90,100],
 
@@ -119,6 +164,29 @@ const marketChart = new Chart(
   config
 );
 
+    async function updateEquilibrium(){
+        const demandIntercept = demandSlider.value;
+        const supplyIntercept = supplySlider.value;
+
+        const url = `http://localhost:8080/api/simulation/equilibrium?demandIntercept=${demandIntercept}&supplyIntercept=${supplyIntercept}&good=NaturalGas&price=60`;
+
+        const response = await fetch(url);
+
+        if (!response.ok){
+            throw new Error(`Status Code ${response.status}`);
+        }
+
+
+        const data = await response.json();
+
+        const equilibriumPrice = document.getElementById("equilibriumPrice");
+        const equilibriumQuantity = document.getElementById("equilibriumQuantity");
+
+        equilibriumPrice.textContent = data.equilibriumPrice.toFixed(2);
+        equilibriumQuantity.textContent = data.equilibriumQD.toFixed(2);
+
+
+    }
 </script>
 </body>
 </html>
