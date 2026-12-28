@@ -3,7 +3,7 @@ package com.example.service;
 import java.io.IOException;
 import java.time.YearMonth;
 import java.util.List;
-
+import java.util.Optional;
 
 
 import com.example.repository.MarketQuantityRepository;
@@ -129,6 +129,14 @@ public class MarketDataService {
 
   public List<MarketQuantityObservationEntity> getQuantityObservations(){
     return quantityRepository.findAll();
+  }
+
+  public Optional<MarketPriceObservationEntity> getPriceByPeriod(YearMonth period) {
+    return priceRepository.findByPeriod(period);
+  }
+
+  public Optional<MarketQuantityObservationEntity> getQuantityByPeriod(YearMonth period) {
+    return quantityRepository.findByPeriod(period);
   }
 
 }

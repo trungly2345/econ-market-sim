@@ -4,8 +4,7 @@
 @layer theme {
   :root, :host {
     --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-      "Courier New", monospace;
+    --font-mono: "SFMono-Regular", Menlo, Consolas, monospace;
     --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-white: #fff;
     --spacing: 0.25rem;
@@ -21,6 +20,8 @@
     --text-2xl--line-height: calc(2 / 1.5);
     --text-3xl: 1.875rem;
     --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-6xl: 3.75rem;
+    --text-6xl--line-height: 1;
     --text-7xl: 4.5rem;
     --text-7xl--line-height: 1;
     --font-weight-normal: 400;
@@ -33,21 +34,21 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --font-pixel: "DotGothic16", monospace;
-    --color-bg-dark: #021528;
-    --color-bg: #061c30;
-    --color-bg-light: #0a2534;
-    --color-text: #c0c7d0;
-    --color-text-muted: #86a1b6;
-    --color-highlight: #e2ebf1;
-    --color-border: #395269;
-    --color-border-muted: #203b50;
-    --color-primary: #72d0c2;
-    --color-secondary: #ffc87e;
-    --color-danger: #ff939b;
-    --color-warning: #ffc87e;
-    --color-success: #72d0a7;
-    --color-info: #90bdff;
+    --color-bg-dark: hsl(95 22% 88%);
+    --color-bg: hsl(95 40% 93%);
+    --color-bg-light: hsl(95 100% 99%);
+    --color-text: hsl(99 96% 3%);
+    --color-text-muted: hsl(94 17% 26%);
+    --color-highlight: hsl(95 100% 97%);
+    --color-border: hsl(95 10% 48%);
+    --color-border-muted: hsl(95 12% 59%);
+    --color-primary: hsl(88 69% 19%);
+    --color-secondary: hsl(278 35% 32%);
+    --color-danger: hsl(9 21% 41%);
+    --color-warning: hsl(52 23% 34%);
+    --color-success: hsl(147 19% 36%);
+    --color-info: hsl(217 22% 41%);
+    --font-pixel: "Pixelify Sans", monospace;
   }
 }
 @layer base {
@@ -202,6 +203,9 @@
   .relative {
     position: relative;
   }
+  .order-first {
+    order: -9999;
+  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -210,6 +214,9 @@
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
+  }
+  .block {
+    display: block;
   }
   .flex {
     display: flex;
@@ -247,9 +254,6 @@
   .\[appearance\:textfield\] {
     appearance: textfield;
   }
-  .appearance-none {
-    appearance: none;
-  }
   .grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
   }
@@ -279,6 +283,20 @@
   }
   .gap-8 {
     gap: calc(var(--spacing) * 8);
+  }
+  .space-y-5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-7 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 7) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 7) * calc(1 - var(--tw-space-y-reverse)));
+    }
   }
   .space-y-8 {
     :where(& > :not(:last-child)) {
@@ -347,6 +365,10 @@
   }
   .font-sans {
     font-family: var(--font-sans);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
   }
   .text-3xl {
     font-size: var(--text-3xl);
@@ -460,7 +482,7 @@
   }
   .focus\:ring-primary\/25 {
     &:focus {
-      --tw-ring-color: color-mix(in srgb, #72d0c2 25%, transparent);
+      --tw-ring-color: color-mix(in srgb, hsl(88 69% 19%) 25%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         --tw-ring-color: color-mix(in oklab, var(--color-primary) 25%, transparent);
       }
@@ -470,6 +492,11 @@
     &:focus {
       --tw-outline-style: none;
       outline-style: none;
+    }
+  }
+  .md\:order-none {
+    @media (width >= 48rem) {
+      order: 0;
     }
   }
   .md\:col-span-2 {
@@ -498,6 +525,12 @@
       line-height: var(--tw-leading, var(--text-2xl--line-height));
     }
   }
+  .md\:text-6xl {
+    @media (width >= 48rem) {
+      font-size: var(--text-6xl);
+      line-height: var(--tw-leading, var(--text-6xl--line-height));
+    }
+  }
   .md\:text-7xl {
     @media (width >= 48rem) {
       font-size: var(--text-7xl);
@@ -518,16 +551,23 @@
 @font-face {
   font-family: "DotGothic16";
   src: url("../fonts/dotgothic16.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../fonts/pixelify-sans.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jersey 10";
+  src: url("../fonts/jersey-10.woff2") format("woff2");
   font-display: swap;
 }
 body {
+  min-height: 100vh;
   background-color: var(--color-bg-dark);
   color: var(--color-text);
-}
-body {
-  background-color: var(--color-bg-dark);
+  font-family: var(--font-sans);
 }
 @property --tw-space-y-reverse {
   syntax: "*";

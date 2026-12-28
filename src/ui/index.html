@@ -16,13 +16,13 @@
 
   <nav class="flex-wrap w-full flex p-4 gap-1 items-center uppercase font-mono text-primary text-sm font-medium">
     <a href="#" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
-      Github
-    </a>
-    <a href="#" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
-      Markets
+      Simulator
     </a>
     <a href="#" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
       About
+    </a>
+    <a href="#" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
+      Github
     </a>
   </nav>
     <header class="px-8 py-8 ">
@@ -35,7 +35,24 @@
     </header>
     <main class="grid grid-cols-1 md:grid-cols-3 gap-8 px-8">
 
-        <section class="space-y-8">
+        <section class="space-y-5">
+
+            <div>
+                <label for="historicalPeriod">
+                    Historical Period
+                </label>
+
+                <input
+                        type="month"
+                        id="historicalPeriod"
+                        class="block w-full bg-bg border border-border-muted
+                   text-primary font-mono p-3 mt-2
+                   focus:outline-none focus:border-primary
+                   focus:ring-2 focus:ring-primary/25
+                   transition-all duration-200"
+                >
+            </div>
+
                 <div class>
                     <div class="flex justify-between items-center">
                         <label for="demandSlider">Demand Intercept</label>
@@ -49,7 +66,10 @@
                         <span class="text-secondary font-mono" id="supplyValue">10</span>
                     </div><input class="w-full accent-secondary mt-2" id="supplySlider" type="range" min="0" max="40" value="10" step="1">
                 </div>
+
+            <label>Market Price</label>
             <input
+
                     class="w-full bg-bg border border-border-muted
            text-primary font-mono p-3 mt-2
            focus:outline-none focus:border-primary
@@ -86,7 +106,7 @@
         </section>
 
 
-        <section class="md:col-span-2">
+        <section class="order-first md:order-none md:col-span-2">
             <div class="w-full p-2 md:p-4">
                 <div class="p-4 rounded-lg bg-bg text-text shadow ">
                     <h2 class="text-xl md:text-2xl font-bold text-text"> Supply & Demand</h2>
@@ -113,6 +133,61 @@
 
     const priceInput = document.getElementById("priceInput");
 
+    const historicalPeriod = document.getElementById("historicalPeriod");
+
+
+
+    let historicalBase = null;
+
+
+
+    historicalPeriod.addEventListener("change", () => {
+        loadHistoricalMarket();
+    });
+
+    async function loadHistoricalMarket() {
+        const period = historicalPeriod.value;
+
+        if (!period) return;
+
+        const url = `http://localhost:8080/api/simulation/historical/natural-gas?period=${period}`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            console.error(`Status Code ${response.status}`);
+            return;
+        }
+
+        historicalBaseline = await response.json();
+
+        const demand = historicalBaseline.demandIntercept;
+        const supply = historicalBaseline.supplyIntercept;
+
+        // Adjust demand slider
+        demandSlider.min = demand - 100;
+        demandSlider.max = demand + 100;
+        demandSlider.step = 0.01;
+        demandSlider.value = demand;
+
+        // Adjust supply slider
+        supplySlider.min = supply - 100;
+        supplySlider.max = supply + 100;
+        supplySlider.step = 0.01;
+        supplySlider.value = supply;
+
+        console.table(historicalBaseline);
+
+        demandValue.textContent = demand.toFixed(2);
+        supplyValue.textContent = supply.toFixed(2);
+
+        priceInput.value = historicalBaseline.historicalPrice;
+
+        await updateEquilibrium();
+    }
+
+
+
     demandSlider.addEventListener("input",  () => {
 
          demandValue.textContent = demandSlider.value;
@@ -134,19 +209,37 @@
         updateEquilibrium()
     })
 
+    const styles = getComputedStyle(document.documentElement);
+
+    const primary = styles.getPropertyValue("--color-primary").trim();
+    const secondary = styles.getPropertyValue("--color-secondary").trim();
+    const bgLight = styles.getPropertyValue("--color-bg-light").trim();
+    const textColor = styles.getPropertyValue("--color-text").trim();
+    const textMuted = styles.getPropertyValue("--color-text-muted").trim();
+    const border = styles.getPropertyValue("--color-border-muted").trim();
+
+
     const data = {
         datasets: [
             {
                 label: 'Demand',
                 data: [],
-                borderColor: 'rgb(30, 64, 175)',
+                borderColor: primary,
+                backgroundColor: primary,
+                borderWidth: 2.5,
+                pointRadius: 0,
+                pointHoverRadius: 5,
                 fill: false,
                 tension: 0
             },
             {
                 label: 'Supply',
                 data: [],
-                borderColor: 'rgb(146, 64, 14)',
+                borderColor: secondary,
+                backgroundColor: secondary,
+                borderWidth: 2.5,
+                pointRadius: 0,
+                pointHoverRadius: 5,
                 fill: false,
                 tension: 0
             }
@@ -160,34 +253,92 @@
 
 
 
+    const config = {
+        type: 'line',
+        data: data,
 
-const config = {
-  type: 'line',
-  data: data,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            devicePixelRatio: Math.max(2, window.devicePixelRatio),
+            animation: false,
 
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-      scales: {
-          x: {
-              type: 'linear',
-              min: 0,
-              title: {
-                  display: true,
-                  text: 'Quantity'
-              }
-          },
-          y: {
-              type: 'linear',
-              min: 0,
-              title: {
-                  display: true,
-                  text: 'Price'
-              }
-          }
-      }
-  }
-};
+            interaction: {
+                mode: 'nearest',
+                axis: 'y',
+                intersect: false
+            },
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: textMuted
+                    }
+                },
+
+                tooltip: {
+                    enabled: true,
+                    backgroundColor: `color-mix(in srgb, ${bgLight} 85%, transparent)`,
+                    titleColor: textColor,
+                    bodyColor: textMuted,
+                    borderColor: border,
+                    borderWidth: 1,
+                    padding: 12,
+                    cornerRadius: 0,
+                    boxPadding: 5,
+
+                    titleFont: {
+                        family: 'monospace',
+                        size: 14
+                    },
+
+                    bodyFont: {
+                        family: 'monospace',
+                        size: 13
+                    },
+
+                    callbacks: {
+                        title: function(context) {
+                            return `Price: $${context[0].parsed.y.toFixed(2)}`;
+                        },
+
+                        label: function(context) {
+                            const quantity = context.parsed.x;
+
+                            if (context.datasetIndex === 0) {
+                                return ` Qd: ${quantity.toFixed(2)}`;
+                            }
+
+                            return ` Qs: ${quantity.toFixed(2)}`;
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    type: 'linear',
+                    min: 0,
+                    title: {
+                        display: true,
+                        text: 'Quantity'
+                    }
+                },
+
+                y: {
+                    type: 'linear',
+                    min: 0,
+                    title: {
+                        display: true,
+                        text: 'Price'
+                    }
+                }
+            }
+        }
+    };
+
+
+
 
 const marketChart = new Chart(
   document.getElementById('marketChart'),
@@ -205,23 +356,7 @@ const marketChart = new Chart(
 
         const url = `http://localhost:8080/api/simulation/equilibrium?demandIntercept=${demandIntercept}&supplyIntercept=${supplyIntercept}&good=NaturalGas&price=${marketPrice}`;
 
-
-
-
         const response = await fetch(url);
-
-        if (!response.ok){
-            throw new Error(`Status Code ${response.status}`);
-        }
-
-
-        const data = await response.json();
-
-        const equilibriumPrice = document.getElementById("equilibriumPrice");
-        const equilibriumQuantity = document.getElementById("equilibriumQuantity");
-
-        equilibriumPrice.textContent = data.equilibriumPrice.toFixed(2);
-        equilibriumQuantity.textContent = data.equilibriumQD.toFixed(2);
 
         const demandCurve = [];
         const supplyCurve = [];
@@ -230,7 +365,7 @@ const marketChart = new Chart(
         const demandSlope = 2;
         const supplySlope = 1;
 
-        for (let price = 0; price <= 100; price += 5) {
+        for (let price = 0; price <= 100; price++) {
 
 
 
@@ -252,6 +387,16 @@ const marketChart = new Chart(
             console.table(supplyCurve);
 
         }
+
+        // Add the demand intercept only if it's within the graph's range
+        const maxDemandPrice = demandIntercept / demandSlope;
+
+        if (maxDemandPrice <= 100) {
+            demandCurve.push({
+                x: 0,
+                y: maxDemandPrice
+            });
+        }
         console.log("Supply intercept:", supplyIntercept);
         console.log("First supply coordinate:", supplyCurve[0]);
 
@@ -265,12 +410,61 @@ const marketChart = new Chart(
 
         marketChart.update();
 
+        if (historicalBaseline) {
+            const quantity = historicalBaseline.historicalQuantity;
+
+            marketChart.options.scales.x.min = quantity - 250;
+            marketChart.options.scales.x.max = quantity + 250;
+            marketChart.options.scales.y.max = 100;
+        } else {
+            marketChart.options.scales.x.min = 0;
+
+            delete marketChart.options.scales.x.max;
+            delete marketChart.options.scales.y.max;
+        }
+
+        marketChart.update();
+
+
+
+
+
+        if (response.status === 422) {
+            const error = await response.json();
+
+            document.getElementById("equilibriumPrice").textContent = "N/A";
+            document.getElementById("equilibriumQuantity").textContent = "N/A";
+
+            console.warn(error.message);
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`Status Code ${response.status}`);
+        }
+
+
+        const data = await response.json();
+
+
+
+        const equilibriumPrice = document.getElementById("equilibriumPrice");
+        const equilibriumQuantity = document.getElementById("equilibriumQuantity");
+
+        equilibriumPrice.textContent = data.equilibriumPrice.toFixed(2);
+        equilibriumQuantity.textContent = data.equilibriumQD.toFixed(2);
+
+
+
+
 
     }
 
     priceInput.addEventListener("change", () => {
         updateEquilibrium();
     });
+
+
 
     updateEquilibrium();
 </script>

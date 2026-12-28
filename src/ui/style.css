@@ -4,46 +4,54 @@
 @font-face {
   font-family: "DotGothic16";
   src: url("../fonts/dotgothic16.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../fonts/pixelify-sans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jersey 10";
+  src: url("../fonts/jersey-10.woff2") format("woff2");
   font-display: swap;
 }
 
 @theme static {
+  /* Backgrounds */
+  --color-bg-dark: hsl(95 22% 88%);
+  --color-bg: hsl(95 40% 93%);
+  --color-bg-light: hsl(95 100% 99%);
 
-  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-pixel: "DotGothic16", monospace;
-
-  /* Background */
-  --color-bg-dark: #021528;
-  --color-bg: #061c30;
-  --color-bg-light: #0a2534;
-
-
-  /* Text */
-  --color-text: #c0c7d0;
-  --color-text-muted: #86a1b6;
+  /* Typography */
+  --color-text: hsl(99 96% 3%);
+  --color-text-muted: hsl(94 17% 26%);
 
   /* Borders */
-  --color-highlight: #e2ebf1;
-  --color-border: #395269;
-  --color-border-muted: #203b50;
+  --color-highlight: hsl(95 100% 97%);
+  --color-border: hsl(95 10% 48%);
+  --color-border-muted: hsl(95 12% 59%);
 
-  /* Brand / Actions */
-  --color-primary: #72d0c2;
-  --color-secondary: #ffc87e;
+  /* Accents */
+  --color-primary: hsl(88 69% 19%);
+  --color-secondary: hsl(278 35% 32%);
 
   /* Status */
-  --color-danger: #ff939b;
-  --color-warning: #ffc87e;
-  --color-success: #72d0a7;
-  --color-info: #90bdff;
-}
+  --color-danger: hsl(9 21% 41%);
+  --color-warning: hsl(52 23% 34%);
+  --color-success: hsl(147 19% 36%);
+  --color-info: hsl(217 22% 41%);
 
+  /* Fonts */
+  --font-pixel: "Pixelify Sans", monospace;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Menlo, Consolas, monospace;
+}
 body {
+  min-height: 100vh;
   background-color: var(--color-bg-dark);
   color: var(--color-text);
-}
-body  {
-  background-color: var(--color-bg-dark);
+  font-family: var(--font-sans);
 }
