@@ -51,7 +51,7 @@ public class MarketDataService {
   public List<MarketPriceObservationEntity> getNaturalGasPrices() throws IOException, InterruptedException {
 
     List<EiaObservationDTO> eiaResponse = eiaClient.fetchObservationData(
-        "natural-gas/pri/sum/data/?frequency=monthly&data[0]=value&facets[duoarea][0]=NUS&facets[process][0]=PRS&start=2026-01&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=12");
+        "natural-gas/pri/sum/data/?frequency=monthly&data[0]=value&facets[duoarea][0]=NUS&facets[process][0]=PRS&start=2026-01&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=120");
     return eiaResponse.stream().map(this::toMarketPriceObservation).toList();
 
   }
@@ -64,7 +64,7 @@ public class MarketDataService {
   public List<MarketQuantityObservationEntity> getNaturalGasConsumption() throws IOException, InterruptedException {
 
     List<EiaObservationDTO> eiaResponse = eiaClient.fetchObservationData(
-        "natural-gas/cons/sum/data/?frequency=monthly&data[0]=value&facets[duoarea][0]=NUS&facets[process][0]=VRS&start=2026-01&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=12");
+        "natural-gas/cons/sum/data/?frequency=monthly&data[0]=value&facets[duoarea][0]=NUS&facets[process][0]=VRS&start=2026-01&sort[0][column]=period&sort[0][direction]=desc&offset=0&length=120");
     return eiaResponse.stream().map(this::toMarketQuantityObservation).toList();
 
   }
