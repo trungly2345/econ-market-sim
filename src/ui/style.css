@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "./index.html";
+@source "./about.html";
 
 @font-face {
   font-family: "DotGothic16";
@@ -21,22 +22,22 @@
 
 @theme static {
   /* Backgrounds */
-  --color-bg-dark: hsl(95 22% 88%);
-  --color-bg: hsl(95 40% 93%);
-  --color-bg-light: hsl(95 100% 99%);
+  --color-bg-dark: hsl(220 59% 91%);
+  --color-bg: hsl(220 100% 97%);
+  --color-bg-light: hsl(220 100% 100%);
 
   /* Typography */
-  --color-text: hsl(99 96% 3%);
-  --color-text-muted: hsl(94 17% 26%);
+  --color-text: hsl(226 85% 7%);
+  --color-text-muted: hsl(220 26% 31%);
 
   /* Borders */
-  --color-highlight: hsl(95 100% 97%);
-  --color-border: hsl(95 10% 48%);
-  --color-border-muted: hsl(95 12% 59%);
+  --color-highlight: hsl(220 100% 100%);
+  --color-border: hsl(220 19% 53%);
+  --color-border-muted: hsl(220 27% 65%);
 
   /* Accents */
-  --color-primary: hsl(88 69% 19%);
-  --color-secondary: hsl(278 35% 32%);
+  --color-primary: hsl(221 49% 33%);
+  --color-secondary: hsl(38 85% 32%);
 
   /* Status */
   --color-danger: hsl(9 21% 41%);

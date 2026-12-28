@@ -15,10 +15,10 @@
 <div class="flex flex-col min-h-screen w-full bg-bg-dark max-w-7xl mx-auto px-8">
 
   <nav class="flex-wrap w-full flex p-4 gap-1 items-center uppercase font-mono text-primary text-sm font-medium">
-    <a href="#" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
+    <a href="./index.html" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
       Simulator
     </a>
-    <a href="#" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
+    <a href="./about.html" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
       About
     </a>
     <a href="#" class="flex items-center px-3 py-2  hover:bg-primary hover:text-bg-dark bg-bg-light transition-colors duration-200">
@@ -35,11 +35,24 @@
     </header>
     <main class="grid grid-cols-1 md:grid-cols-3 gap-8 px-8">
 
-        <section class="space-y-5">
+        <section class="space-y-3.5">
+
+            <div>
+                <label for="marketSelect">Market</label>
+
+                <select id="marketSelect"
+                        class="block w-full bg-bg border border-border-muted
+               text-primary font-mono p-2 mt-2
+               focus:outline-none focus:border-primary
+               focus:ring-3 focus:ring-primary/25
+               transition-all duration-200 cursor-pointer">
+                    <option value="natural-gas">Natural Gas</option>
+                </select>
+            </div>
 
             <div>
                 <label for="historicalPeriod">
-                    Historical Period
+                   Period
                 </label>
 
                 <input
@@ -121,6 +134,11 @@
 
     </main>
 
+    <footer class="mt-auto px-8 py-6 border-t border-border-muted text-sm text-text-muted">
+        &copy; 2026 Trung Ly &middot; Released under the
+        <a href="https://github.com/trungly2345/econ-market-sim/blob/main/LICENSE" class="text-primary underline">MIT License</a>
+    </footer>
+
 </div>
 
 <script>
@@ -137,7 +155,7 @@
 
 
 
-    let historicalBase = null;
+    let historicalBaseline = null;
 
 
 
@@ -147,6 +165,7 @@
 
     async function loadHistoricalMarket() {
         const period = historicalPeriod.value;
+
 
         if (!period) return;
 
@@ -164,13 +183,13 @@
         const demand = historicalBaseline.demandIntercept;
         const supply = historicalBaseline.supplyIntercept;
 
-        // Adjust demand slider
+
         demandSlider.min = demand - 100;
         demandSlider.max = demand + 100;
         demandSlider.step = 0.01;
         demandSlider.value = demand;
 
-        // Adjust supply slider
+
         supplySlider.min = supply - 100;
         supplySlider.max = supply + 100;
         supplySlider.step = 0.01;
@@ -245,11 +264,6 @@
             }
         ]
     };
-
-
-
-
-
 
 
 
@@ -367,9 +381,6 @@ const marketChart = new Chart(
 
         for (let price = 0; price <= 100; price++) {
 
-
-
-
             // Calculate quantity demanded
             const qd = Math.max(0, demandIntercept - demandSlope * price);
 
@@ -382,10 +393,6 @@ const marketChart = new Chart(
                 demandCurve.push({x: qd, y: price});
             }
             supplyCurve.push({x : qs, y : price});
-
-            console.table(demandCurve);
-            console.table(supplyCurve);
-
         }
 
         // Add the demand intercept only if it's within the graph's range
@@ -397,8 +404,7 @@ const marketChart = new Chart(
                 y: maxDemandPrice
             });
         }
-        console.log("Supply intercept:", supplyIntercept);
-        console.log("First supply coordinate:", supplyCurve[0]);
+
 
         demandCurve.push({
             x: 0,
@@ -419,14 +425,22 @@ const marketChart = new Chart(
         } else {
             marketChart.options.scales.x.min = 0;
 
-            delete marketChart.options.scales.x.max;
-            delete marketChart.options.scales.y.max;
+            if (historicalBaseline) {
+                const quantity = historicalBaseline.historicalQuantity;
+
+                marketChart.options.scales.x.min = quantity - 250;
+                marketChart.options.scales.x.max = quantity + 250;
+                marketChart.options.scales.y.max = 100;
+            } else {
+                marketChart.options.scales.x.min = 0;
+                marketChart.options.scales.x.max = undefined;
+                marketChart.options.scales.y.max = undefined;
+            }
+
+            marketChart.update();
         }
 
         marketChart.update();
-
-
-
 
 
         if (response.status === 422) {
@@ -443,10 +457,7 @@ const marketChart = new Chart(
             throw new Error(`Status Code ${response.status}`);
         }
 
-
         const data = await response.json();
-
-
 
         const equilibriumPrice = document.getElementById("equilibriumPrice");
         const equilibriumQuantity = document.getElementById("equilibriumQuantity");
@@ -455,15 +466,11 @@ const marketChart = new Chart(
         equilibriumQuantity.textContent = data.equilibriumQD.toFixed(2);
 
 
-
-
-
     }
 
     priceInput.addEventListener("change", () => {
         updateEquilibrium();
     });
-
 
 
     updateEquilibrium();
